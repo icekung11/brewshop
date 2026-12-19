@@ -1,0 +1,10 @@
+/.brewshop-data/
+**/node_modules/
+/frontend/dist/
+*.tsbuildinfo
+/backend/uploads/
+/uploads/
+*.log
+.env
+.env.*
+!.env.example

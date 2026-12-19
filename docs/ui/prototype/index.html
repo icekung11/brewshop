@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrewSpace — Full MVP Interactive UI/UX Prototype</title>
+  <meta name="description" content="ต้นแบบหน้าจอ BrewSpace ครบทุก flow: เมนู, รายละเอียด, ตะกร้า, Checkout, Tracking, Login/Account, Staff, Admin และ Owner" />
+
+  <!-- Optional web fonts matching §12.2 (graceful fallback if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Design System stylesheet authored by UI/UX Designer -->
+  <link rel="stylesheet" href="../../../frontend/src/styles/brew.css" />
+
+  <!-- Prototype-only toolbar styles (uses BrewSpace design tokens) -->
+  <style>
+    .proto-bar {
+      background-color: var(--brew-text);
+      color: var(--brew-bg);
+      border-bottom: 1px solid var(--brew-primary-hover);
+      font-size: var(--brew-text-sm);
+    }
+    .proto-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-block: 8px;
+    }
+    .proto-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .proto-label {
+      font-weight: 600;
+      color: var(--brew-bg-subtle);
+    }
+    .proto-select,
+    .proto-btn {
+      min-height: var(--brew-touch-target);
+      min-width: var(--brew-touch-target);
+      max-width: 100%;
+      padding: 6px 12px;
+      border-radius: var(--brew-radius-sm);
+      border: 1px solid var(--brew-border-control);
+      background-color: var(--brew-primary);
+      color: var(--brew-on-primary);
+      font-size: var(--brew-text-sm);
+      cursor: pointer;
+    }
+    .proto-btn[aria-pressed="true"] {
+      background-color: var(--brew-accent);
+      border-color: var(--brew-focus-on-dark);
+      font-weight: 700;
+    }
+    .proto-bar :where(button, select, a):focus-visible {
+      outline: 3px solid var(--brew-focus-on-dark);
+      outline-offset: 2px;
+      box-shadow: var(--brew-focus-ring-on-dark);
+    }
+  </style>
+</head>
+<body class="brew-page">
+  <a class="brew-skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- Prototype Toolbar: allows inspecting every route and async/error state -->
+  <aside class="proto-bar" aria-label="แถบควบคุมต้นแบบสำหรับทีมพัฒนา">
+    <div class="brew-container proto-bar-inner">
+      <div class="proto-group">
+        <span class="proto-label">BrewSpace UI/UX Prototype:</span>
+        <button type="button" class="proto-btn" id="mode-mock" aria-pressed="true">Mock Contract</button>
+        <button type="button" class="proto-btn" id="mode-live" aria-pressed="false">Live API (:8080)</button>
+      </div>
+      <div class="proto-group">
+        <label for="route-select" class="proto-label">Flow:</label>
+        <select id="route-select" class="proto-select">
+          <option value="#/menu">Customer: เมนู</option>
+          <option value="#/cart">Customer: ตะกร้า</option>
+          <option value="#/checkout">Customer: Checkout</option>
+          <option value="#/orders/BS-000101">Customer: Tracking</option>
+          <option value="#/login">Auth: Login / Register</option>
+          <option value="#/account">Customer: Account</option>
+          <option value="#/staff">Staff: Barista Queue</option>
+          <option value="#/admin">Admin: Products &amp; Stock</option>
+          <option value="#/owner">Owner: Sales &amp; Audit</option>
+        </select>
+
+        <label for="state-select" class="proto-label">State:</label>
+        <select id="state-select" class="proto-select">
+          <option value="normal">ปกติ (Loaded)</option>
+          <option value="loading">กำลังโหลด (Skeleton)</option>
+          <option value="empty">ว่าง (Empty)</option>
+          <option value="error">ขัดข้อง (Error 500)</option>
+          <option value="not_found">ไม่พบสินค้า (404)</option>
+          <option value="conflict">สต็อก/ราคาเปลี่ยน (409)</option>
+        </select>
+
+        <label for="pagesize-select" class="proto-label">Size:</label>
+        <select id="pagesize-select" class="proto-select">
+          <option value="20" selected>20</option>
+          <option value="4">4 (แบ่งหน้า)</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Sticky Header -->
+  <header class="brew-header">
+    <div class="brew-container brew-header-inner">
+      <a href="#/menu" class="brew-brand" data-nav="menu" aria-label="BrewSpace กลับสู่หน้าเมนู">
+        <span class="brew-brand-logo">
+          <svg class="brew-logo-mark" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="proto-logo-bg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#5D4037" />
+                <stop offset="0.55" stop-color="#3E2723" />
+                <stop offset="1" stop-color="#241C18" />
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#proto-logo-bg)" />
+            <rect x="0.5" y="0.5" width="39" height="39" rx="11.5" stroke="#FFFFFF" stroke-opacity="0.1" />
+            <g transform="rotate(-24 20 20)">
+              <path d="M4 20A16 5.5 0 0 1 36 20" stroke="#B5C29A" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" />
+              <g transform="rotate(54 20 20)">
+                <ellipse cx="20" cy="20" rx="7.2" ry="9.6" fill="#F8F4ED" />
+                <path d="M20 10.8C16.4 15 23.6 25 20 29.2" stroke="#3E2723" stroke-width="1.9" stroke-linecap="round" />
+              </g>
+              <path d="M4 20A16 5.5 0 0 0 36 20" stroke="#B5C29A" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="28" cy="24.76" r="2.1" fill="#E3EBCF" />
+            </g>
+            <path d="M31.5 6.2l.75 1.95 1.95.75-1.95.75-.75 1.95-.75-1.95-1.95-.75 1.95-.75z" fill="#F8F4ED" fill-opacity="0.9" />
+          </svg>
+          <span class="brew-brand-text">
+            <span class="brew-brand-name"><span class="brew-brand-name-main">Brew</span><span class="brew-brand-name-accent">Space</span></span>
+            <span class="brew-brand-tagline" aria-hidden="true">Specialty Coffee</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="brew-nav" aria-label="เมนูหลัก">
+        <a href="#/menu" class="brew-nav-link" data-nav="menu" aria-current="page">เมนู</a>
+        <a href="#/cart" class="brew-nav-link" data-nav="cart">
+          <span>ตะกร้า</span>
+          <span class="brew-count-pill" id="nav-cart-count">1</span>
+        </a>
+        <a href="#/orders/BS-000101" class="brew-nav-link" data-nav="orders">ออเดอร์</a>
+        <a href="#/account" class="brew-nav-link" data-nav="account" id="nav-account-link">บัญชี</a>
+        <a href="#/staff" class="brew-nav-link" data-nav="portal">พอร์ทัลร้าน</a>
+      </nav>
+
+      <div class="brew-header-actions">
+        <a href="#/cart" class="brew-btn brew-btn--secondary" id="header-cart-btn" style="padding-inline: 12px;">
+          <span>ตะกร้า</span>
+          <span class="brew-count-pill" id="header-cart-count">1</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="brew-main" tabindex="-1">
+    <div class="brew-container">
+      <div id="sr-announcer" class="brew-sr-only" aria-live="polite" aria-atomic="true"></div>
+      <div id="app-root"></div>
+    </div>
+  </main>
+
+  <!-- Accessible Confirmation Dialog (Focus-trapped) -->
+  <div id="confirm-modal" class="brew-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-desc" hidden>
+    <div class="brew-modal">
+      <h2 id="confirm-modal-title" style="margin: 0; font-size: 1.25rem;">ยืนยันการดำเนินการ</h2>
+      <p id="confirm-modal-desc" class="brew-meta" style="margin: 0;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap;">
+        <button type="button" class="brew-btn brew-btn--secondary" id="confirm-modal-cancel">ยกเลิก</button>
+        <button type="button" class="brew-btn brew-btn--danger" id="confirm-modal-ok">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store Info Footer -->
+  <footer id="about-store" class="brew-footer">
+    <div class="brew-container brew-grid">
+      <div style="grid-column: span 4;">
+        <h2 style="margin: 0 0 8px; font-family: var(--brew-font-display); font-size: 1.5rem;">BrewSpace</h2>
+        <p class="brew-footer-muted" style="margin: 0;">
+          Modern Specialty Coffee — สั่งล่วงหน้าและรับสินค้าที่ร้าน (THB · Asia/Bangkok)
+        </p>
+      </div>
+      <div style="grid-column: span 4;">
+        <h3 style="margin: 0 0 8px; font-size: 1rem;">จุดรับสินค้า (ข้อความตัวอย่างสำหรับเดโม)</h3>
+        <p class="brew-footer-muted" style="margin: 0;">
+          เคาน์เตอร์หน้าร้าน BrewSpace · รับสินค้าแบบ ASAP<br />
+          รอเจ้าของร้านยืนยันที่อยู่และเวลาทำการจริง (ประเด็น D1)
+        </p>
+      </div>
+      <div style="grid-column: span 4;">
+        <h3 style="margin: 0 0 8px; font-size: 1rem;">ทางลัดพอร์ทัลระบบ</h3>
+        <p class="brew-footer-muted" style="margin: 0; display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="#/staff">Staff Queue</a>
+          <a href="#/admin">Admin Portal</a>
+          <a href="#/owner">Owner Dashboard</a>
+          <a href="#/login">Login / Register</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation (§12.3) -->
+  <nav class="brew-bottom-nav" aria-label="แถบนำทางมือถือ">
+    <a href="#/menu" class="brew-bottom-nav-item" data-nav="menu" aria-current="page">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8Z" />
+        <path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2" />
+      </svg>
+      <span>เมนู</span>
+    </a>
+    <a href="#/cart" class="brew-bottom-nav-item" data-nav="cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="9" cy="20" r="1.5" />
+        <circle cx="17" cy="20" r="1.5" />
+        <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 7H6" />
+      </svg>
+      <span>ตะกร้า (<span id="bottom-cart-count">1</span>)</span>
+    </a>
+    <a href="#/orders/BS-000101" class="brew-bottom-nav-item" data-nav="orders">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <path d="M8 9h8M8 13h8M8 17h5" />
+      </svg>
+      <span>ออเดอร์</span>
+    </a>
+    <a href="#/account" class="brew-bottom-nav-item" data-nav="account">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M5 20a7 7 0 0 1 14 0" />
+      </svg>
+      <span>บัญชี</span>
+    </a>
+  </nav>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>

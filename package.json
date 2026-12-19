@@ -1,0 +1,8 @@
+{
+  "name": "brewshop",
+  "private": true,
+  "scripts": {
+    "start": "node tools/start-local.mjs",
+    "dev": "node tools/start-local.mjs"
+  }
+}

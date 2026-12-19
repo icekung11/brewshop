@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind v4 @theme inline bridge — single source of truth lives in brew.css (:root).
+ * Registers semantic BrewSpace tokens so Tailwind utilities (bg-background, bg-surface,
+ * text-foreground, text-primary, text-muted, border-border, text-success, text-warning,
+ * text-error, font-sans, font-display, rounded-sm/md/lg/xl) match .brew-* components
+ * identically across Customer, Staff, Admin, and Owner screens.
+ */
+@theme inline {
+  --color-primary: var(--brew-primary);
+  --color-primary-hover: var(--brew-primary-hover);
+  --color-primary-active: var(--brew-primary-active);
+  --color-primary-foreground: var(--brew-on-primary);
+
+  --color-background: var(--brew-bg);
+  --color-background-subtle: var(--brew-bg-subtle);
+  --color-surface: var(--brew-surface);
+  --color-surface-muted: var(--brew-surface-muted);
+
+  --color-accent: var(--brew-accent);
+  --color-accent-hover: var(--brew-accent-hover);
+  --color-accent-foreground: var(--brew-on-accent);
+
+  --color-foreground: var(--brew-text);
+  --color-muted: var(--brew-text-muted);
+  --color-border: var(--brew-border);
+  --color-border-control: var(--brew-border-control);
+
+  --color-success: var(--brew-success);
+  --color-success-bg: var(--brew-success-bg);
+  --color-success-border: var(--brew-success-border);
+  --color-warning: var(--brew-warning);
+  --color-warning-bg: var(--brew-warning-bg);
+  --color-warning-border: var(--brew-warning-border);
+  --color-error: var(--brew-error);
+  --color-error-hover: var(--brew-error-hover);
+  --color-error-bg: var(--brew-error-bg);
+  --color-error-border: var(--brew-error-border);
+
+  --font-sans: var(--brew-font-sans);
+  --font-display: var(--brew-font-display);
+  --font-mono: var(--brew-font-mono);
+
+  --radius-sm: var(--brew-radius-sm);
+  --radius-md: var(--brew-radius-md);
+  --radius-lg: var(--brew-radius-lg);
+  --radius-xl: var(--brew-radius-xl);
+}

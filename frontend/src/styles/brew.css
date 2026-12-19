@@ -1,0 +1,3243 @@
+/* ==========================================================================
+   BrewSpace Design System Stylesheet (brew.css)
+   Direction: Modern Specialty Coffee / Warm Minimalism
+   Spec: BrewSpace-Project-Plan.md §12.1 - §12.6
+   WCAG 2.2 AA | Responsive 360px - 1440px | Touch Target >= 44px
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Primitive & Brand Color Tokens (§12.2)
+     ------------------------------------------------------------------------ */
+  --brew-color-espresso-900: #241C18;
+  --brew-color-espresso-800: #3E2723;
+  --brew-color-espresso-700: #4E342E;
+  --brew-color-espresso-950: #2B1A17;
+  --brew-color-cream-100: #F8F4ED;
+  --brew-color-cream-200: #EFE8DC;
+  --brew-color-cream-300: #DED6CC;
+  --brew-color-white: #FFFFFF;
+  --brew-color-olive-600: #65734B;
+  --brew-color-olive-700: #525E3C;
+  --brew-color-stone-500: #857A70;
+  --brew-color-stone-600: #6B625B;
+
+  /* Figma "Brewshop" palette (roasted espresso + oat cream) */
+  --brew-color-roast-900: #30231D;
+  --brew-color-roast-800: #39251F;
+  --brew-color-roast-600: #674535;
+  --brew-color-roast-500: #866143;
+  --brew-color-oat-50: #FAF7F0;
+  --brew-color-oat-100: #FFFCF6;
+  --brew-color-oat-200: #EEE8DC;
+  --brew-color-oat-300: #E7DED2;
+  --brew-color-taupe-600: #706359;
+  --brew-color-caramel-200: #EAD1A9;
+  --brew-color-hero-ink: #1C130E;
+
+  /* Status primitives */
+  --brew-color-green-800: #166534;
+  --brew-color-green-50: #ECFDF5;
+  --brew-color-green-200: #BBF7D0;
+  --brew-color-amber-800: #92400E;
+  --brew-color-amber-50: #FFFBEB;
+  --brew-color-amber-200: #FDE68A;
+  --brew-color-red-700: #B91C1C;
+  --brew-color-red-800: #991B1B;
+  --brew-color-red-50: #FEF2F2;
+  --brew-color-red-200: #FECACA;
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Tokens (§12.2)
+     ------------------------------------------------------------------------ */
+  --brew-primary: var(--brew-color-roast-800);
+  --brew-primary-hover: var(--brew-color-roast-600);
+  --brew-primary-active: var(--brew-color-espresso-950);
+  --brew-on-primary: var(--brew-color-white);
+
+  --brew-bg: var(--brew-color-oat-50);
+  --brew-bg-subtle: var(--brew-color-oat-200);
+  --brew-surface: var(--brew-color-white);
+  --brew-surface-muted: var(--brew-color-oat-100);
+
+  --brew-accent: var(--brew-color-olive-600);
+  --brew-accent-hover: var(--brew-color-olive-700);
+  --brew-on-accent: var(--brew-color-white);
+
+  --brew-text: var(--brew-color-roast-900);
+  --brew-text-muted: #5C4F46;
+  --brew-border: #CFC4B6;
+  --brew-border-control: #8C7B6E;
+
+  --brew-success: var(--brew-color-green-800);
+  --brew-success-bg: var(--brew-color-green-50);
+  --brew-success-border: var(--brew-color-green-200);
+
+  --brew-warning: var(--brew-color-amber-800);
+  --brew-warning-bg: var(--brew-color-amber-50);
+  --brew-warning-border: var(--brew-color-amber-200);
+
+  --brew-error: var(--brew-color-red-700);
+  --brew-error-hover: var(--brew-color-red-800);
+  --brew-error-bg: var(--brew-color-red-50);
+  --brew-error-border: var(--brew-color-red-200);
+
+  /* ------------------------------------------------------------------------
+     3. Typography, Spacing, Radius & Layout Tokens
+     ------------------------------------------------------------------------ */
+  --brew-font-sans: 'Inter', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --brew-font-display: 'Playfair Display', Georgia, 'Times New Roman', 'Noto Sans Thai', serif;
+  --brew-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --brew-text-xs: 0.75rem;      /* 12px - badge/helper only */
+  --brew-text-sm: 0.875rem;     /* 14px - metadata */
+  --brew-text-base: 1rem;       /* 16px - body */
+  --brew-text-lg: 1.125rem;     /* 18px */
+  --brew-text-xl: 1.25rem;      /* 20px */
+  --brew-text-2xl: 1.5rem;      /* 24px */
+  --brew-text-3xl: 2rem;        /* 32px - mobile hero */
+  --brew-text-4xl: 2.5rem;      /* 40px */
+  --brew-text-hero: clamp(2rem, 4vw + 1rem, 4rem); /* 32px mobile -> 64px desktop */
+
+  --brew-space-1: 4px;
+  --brew-space-2: 8px;
+  --brew-space-3: 12px;
+  --brew-space-4: 16px;
+  --brew-space-6: 24px;
+  --brew-space-8: 32px;
+  --brew-space-12: 48px;
+  --brew-space-16: 64px;
+
+  --brew-radius-sm: 8px;
+  --brew-radius-md: 12px;
+  --brew-radius-lg: 16px;
+  --brew-radius-xl: 24px;
+  --brew-radius-full: 9999px;
+
+  --brew-shadow-sm: 0 1px 2px rgba(36, 28, 24, 0.06);
+  --brew-shadow-md: 0 6px 18px rgba(36, 28, 24, 0.08);
+  --brew-shadow-lg: 0 14px 32px rgba(36, 28, 24, 0.12);
+
+  --brew-container-max: 1280px;
+  --brew-touch-target: 44px;
+  --brew-focus: var(--brew-accent-hover);
+  --brew-focus-on-dark: var(--brew-color-cream-100);
+  --brew-focus-ring: 0 0 0 2px var(--brew-surface), 0 0 0 5px rgba(82, 94, 60, 0.35);
+  --brew-focus-ring-on-dark: 0 0 0 2px var(--brew-primary), 0 0 0 5px rgba(248, 244, 237, 0.45);
+  --brew-transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ------------------------------------------------------------------------
+     4. Tailwind v4 Unified Semantic Token Aliases
+        Shared across Tailwind CSS utilities (var(--color-*)) and .brew-* classes
+     ------------------------------------------------------------------------ */
+  --color-primary: var(--brew-primary);
+  --color-primary-foreground: var(--brew-on-primary);
+  --color-background: var(--brew-bg);
+  --color-surface: var(--brew-surface);
+  --color-accent: var(--brew-accent);
+  --color-accent-foreground: var(--brew-on-accent);
+  --color-foreground: var(--brew-text);
+  --color-muted: var(--brew-text-muted);
+  --color-border: var(--brew-border);
+  --color-border-control: var(--brew-border-control);
+  --color-success: var(--brew-success);
+  --color-warning: var(--brew-warning);
+  --color-error: var(--brew-error);
+  --font-sans: var(--brew-font-sans);
+  --font-display: var(--brew-font-display);
+  --radius-sm: var(--brew-radius-sm);
+  --radius-md: var(--brew-radius-md);
+  --radius-lg: var(--brew-radius-lg);
+  --radius-xl: var(--brew-radius-xl);
+}
+
+/* ==========================================================================
+   Base & Accessibility Foundations
+   Layered with @layer base / @layer components so Tailwind v4 @layer utilities
+   can compose cleanly with .brew-* classes across Customer, Staff, Admin & Owner.
+   ========================================================================== */
+
+@layer base {
+  :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
+
+  :where(html) {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  :where(body) {
+    margin: 0;
+    font-family: var(--brew-font-sans);
+    font-size: var(--brew-text-base);
+    line-height: 1.6;
+    color: var(--brew-text);
+    background-color: var(--brew-bg);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  :where(img, svg) {
+    display: block;
+    max-width: 100%;
+  }
+
+  :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(a) {
+    color: inherit;
+  }
+
+  :where(table) {
+    color: var(--brew-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(th) {
+    color: var(--brew-text);
+    font-weight: 700;
+  }
+}
+
+/* High-visibility keyboard focus (WCAG 2.2 AA - NFR-033, TC-15)
+   Intentionally unlayered so focus indicators remain clearly visible above
+   both component styles and utility classes on light and dark surfaces. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--brew-focus);
+  outline-offset: 2px;
+  box-shadow: var(--brew-focus-ring);
+}
+
+main[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.brew-footer :where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--brew-focus-on-dark);
+  outline-offset: 3px;
+  box-shadow: var(--brew-focus-ring-on-dark);
+}
+
+.brew-store :where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--brew-focus);
+  outline-offset: 2px;
+  box-shadow: var(--brew-focus-ring);
+}
+
+.brew-table-wrap:focus-visible {
+  outline: 3px solid var(--brew-focus);
+  outline-offset: 2px;
+}
+
+@layer components {
+.brew-skip-link {
+  position: absolute;
+  left: var(--brew-space-4);
+  top: -999px;
+  z-index: 1000;
+  background: var(--brew-primary);
+  color: var(--brew-on-primary);
+  padding: var(--brew-space-3) var(--brew-space-4);
+  border-radius: var(--brew-radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  min-height: var(--brew-touch-target);
+  display: inline-flex;
+  align-items: center;
+}
+
+.brew-skip-link:focus {
+  top: var(--brew-space-4);
+}
+
+.brew-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Layout Container & Responsive Grid (4 / 8 / 12 columns)
+   ========================================================================== */
+
+.brew-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--brew-bg);
+  color: var(--brew-text);
+}
+
+.brew-main {
+  flex: 1 0 auto;
+  padding-bottom: calc(var(--brew-space-16) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .brew-main {
+    padding-bottom: var(--brew-space-12);
+  }
+}
+
+.brew-container {
+  width: 100%;
+  max-width: var(--brew-container-max);
+  margin-inline: auto;
+  padding-inline: var(--brew-space-4);
+}
+
+@media (min-width: 768px) {
+  .brew-container {
+    padding-inline: var(--brew-space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .brew-container {
+    padding-inline: var(--brew-space-8);
+  }
+}
+
+.brew-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--brew-space-4);
+}
+
+@media (min-width: 768px) {
+  .brew-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--brew-space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .brew-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--brew-space-6);
+  }
+}
+
+/* Catalog Product Grid: 2 cols mobile (360px+ safe), 3 cols tablet, 4 cols desktop */
+.brew-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--brew-space-3);
+}
+
+@media (min-width: 640px) {
+  .brew-catalog-grid {
+    gap: var(--brew-space-4);
+  }
+}
+
+@media (min-width: 768px) {
+  .brew-catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--brew-space-6);
+  }
+}
+
+@media (min-width: 1100px) {
+  .brew-catalog-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Split layout for Cart & Checkout (left list + right sticky summary) */
+.brew-split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--brew-space-6);
+  align-items: start;
+}
+
+.brew-split-layout > * {
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .brew-split-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Typography Helpers
+   ========================================================================== */
+
+.brew-display-title {
+  font-family: var(--brew-font-display);
+  font-size: var(--brew-text-hero);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--brew-primary);
+  margin: 0;
+}
+
+.brew-section-title {
+  font-size: clamp(1.375rem, 1.2vw + 1rem, 1.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--brew-text);
+  margin: 0;
+}
+
+.brew-meta {
+  font-size: var(--brew-text-sm);
+  color: var(--brew-text-muted);
+  line-height: 1.5;
+}
+
+.brew-price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--brew-primary);
+}
+
+/* ==========================================================================
+   Header & Navigation (Desktop Top Bar + Mobile Bottom Nav)
+   ========================================================================== */
+
+.brew-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(248, 244, 237, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--brew-border);
+}
+
+.brew-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brew-space-2) var(--brew-space-3);
+  min-height: 64px;
+  padding-block: var(--brew-space-2);
+  min-width: 0;
+}
+
+.brew-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--brew-space-2);
+  text-decoration: none;
+  color: var(--brew-primary);
+  font-weight: 700;
+  font-size: var(--brew-text-lg);
+  min-height: var(--brew-touch-target);
+  padding-inline: var(--brew-space-1);
+  flex-shrink: 0;
+}
+
+.brew-brand-mark {
+  font-family: var(--brew-font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Brand lockup: espresso tile + bean/orbit mark, "Brew" serif + "Space" sage sans */
+.brew-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+}
+
+.brew-logo-mark {
+  flex-shrink: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(36, 28, 24, 0.18), 0 1px 2px rgba(36, 28, 24, 0.12);
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow var(--brew-transition);
+}
+
+.brew-brand:hover .brew-logo-mark {
+  transform: translateY(-1px) rotate(-4deg);
+  box-shadow: 0 8px 18px rgba(36, 28, 24, 0.22), 0 1px 2px rgba(36, 28, 24, 0.12);
+}
+
+.brew-brand-text {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brew-brand-name {
+  display: inline-block;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brew-brand-name-main {
+  font-family: var(--brew-font-display);
+  font-weight: 700;
+  color: var(--brew-primary);
+}
+
+.brew-brand-name-accent {
+  font-family: var(--brew-font-sans);
+  font-weight: 600;
+  color: var(--brew-accent-hover);
+  margin-left: 1px;
+}
+
+.brew-brand-tagline {
+  font-family: var(--brew-font-sans);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brew-text-muted);
+  white-space: nowrap;
+}
+
+.brew-brand-logo--on-dark .brew-logo-mark {
+  box-shadow: 0 0 0 1px rgba(248, 244, 237, 0.18);
+}
+
+.brew-brand-logo--on-dark .brew-brand-name-main {
+  color: var(--brew-color-cream-100);
+}
+
+.brew-brand-logo--on-dark .brew-brand-name-accent {
+  color: #C9D4AE;
+}
+
+.brew-brand-logo--on-dark .brew-brand-tagline {
+  color: #E7DDD3;
+}
+
+.brew-nav {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--brew-space-1);
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .brew-nav {
+    display: flex;
+  }
+}
+
+.brew-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--brew-touch-target);
+  padding: 0 var(--brew-space-3);
+  border-radius: var(--brew-radius-sm);
+  text-decoration: none;
+  font-size: var(--brew-text-sm);
+  font-weight: 500;
+  color: var(--brew-text);
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color var(--brew-transition), color var(--brew-transition);
+}
+
+@media (min-width: 1024px) {
+  .brew-nav-link {
+    font-size: var(--brew-text-base);
+  }
+}
+
+.brew-nav-link:hover {
+  background-color: var(--brew-bg-subtle);
+}
+
+.brew-nav-link[aria-current="page"],
+.brew-nav-link--active {
+  background-color: var(--brew-primary);
+  color: var(--brew-on-primary);
+}
+
+.brew-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--brew-space-2);
+}
+
+.brew-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: var(--brew-radius-full);
+  background-color: var(--brew-accent);
+  color: var(--brew-on-accent);
+  font-size: var(--brew-text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile bottom navigation */
+.brew-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  background-color: var(--brew-surface);
+  border-top: 1px solid var(--brew-border);
+  padding: var(--brew-space-1) var(--brew-space-2) calc(var(--brew-space-1) + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 16px rgba(36, 28, 24, 0.06);
+}
+
+@media (min-width: 768px) {
+  .brew-bottom-nav {
+    display: none;
+  }
+}
+
+.brew-bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: var(--brew-touch-target);
+  padding: var(--brew-space-1);
+  border-radius: var(--brew-radius-sm);
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--brew-text-muted);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--brew-transition), color var(--brew-transition);
+}
+
+.brew-bottom-nav-item[aria-current="page"],
+.brew-bottom-nav-item--active {
+  color: var(--brew-primary);
+  font-weight: 700;
+  background-color: var(--brew-bg);
+}
+
+.brew-bottom-nav-item:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Hero Section (§12.4 Home / Menu entry)
+   ========================================================================== */
+
+.brew-hero {
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-xl);
+  padding: var(--brew-space-6);
+  margin-top: var(--brew-space-4);
+  margin-bottom: var(--brew-space-6);
+  box-shadow: var(--brew-shadow-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--brew-space-6);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .brew-hero {
+    padding: var(--brew-space-8);
+    margin-top: var(--brew-space-6);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .brew-hero {
+    padding: var(--brew-space-12);
+  }
+}
+
+.brew-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--brew-space-2);
+  font-size: var(--brew-text-sm);
+  font-weight: 600;
+  color: var(--brew-accent-hover);
+  margin-bottom: var(--brew-space-3);
+}
+
+.brew-hero-subtitle {
+  margin: var(--brew-space-3) 0 var(--brew-space-6);
+  color: var(--brew-text-muted);
+  font-size: var(--brew-text-base);
+  max-width: 54ch;
+}
+
+.brew-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--brew-space-3);
+}
+
+.brew-hero-visual {
+  border-radius: var(--brew-radius-lg);
+  background-color: var(--brew-bg);
+  border: 1px solid var(--brew-border);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Buttons (Primary, Secondary, Accent, Ghost, Destructive) - Min 44px touch
+   ========================================================================== */
+
+.brew-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--brew-space-2);
+  min-height: var(--brew-touch-target);
+  min-width: var(--brew-touch-target);
+  max-width: 100%;
+  padding: var(--brew-space-2) var(--brew-space-4);
+  border-radius: var(--brew-radius-sm);
+  border: 1px solid transparent;
+  font-size: var(--brew-text-base);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--brew-transition),
+    border-color var(--brew-transition),
+    color var(--brew-transition),
+    transform 120ms ease;
+}
+
+.brew-btn:active:not(:disabled) {
+  transform: scale(0.97) translateY(1px);
+}
+
+.brew-btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+.brew-btn:disabled,
+.brew-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.brew-btn--primary {
+  background-color: var(--brew-primary);
+  color: var(--brew-on-primary);
+}
+
+.brew-btn--primary:hover:not(:disabled) {
+  background-color: var(--brew-primary-hover);
+}
+
+.brew-btn--primary:active:not(:disabled) {
+  background-color: var(--brew-primary-active);
+}
+
+.brew-btn--secondary {
+  background-color: var(--brew-surface);
+  color: var(--brew-primary);
+  border-color: var(--brew-border-control);
+}
+
+.brew-btn--secondary:hover:not(:disabled) {
+  background-color: var(--brew-bg);
+  border-color: var(--brew-primary);
+}
+
+.brew-btn--accent {
+  background-color: var(--brew-accent);
+  color: var(--brew-on-accent);
+}
+
+.brew-btn--accent:hover:not(:disabled) {
+  background-color: var(--brew-accent-hover);
+}
+
+.brew-btn--ghost {
+  background-color: transparent;
+  color: var(--brew-text);
+}
+
+.brew-btn--ghost:hover:not(:disabled) {
+  background-color: var(--brew-bg-subtle);
+}
+
+.brew-btn--ghost-danger {
+  background-color: transparent;
+  color: var(--brew-error);
+}
+
+.brew-btn--ghost-danger:hover:not(:disabled) {
+  background-color: var(--brew-error-bg);
+}
+
+.brew-btn--danger {
+  background-color: var(--brew-error);
+  color: var(--brew-on-primary);
+}
+
+.brew-btn--danger:hover:not(:disabled) {
+  background-color: var(--brew-error-hover);
+}
+
+.brew-btn--full {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Form Inputs, Fields, Password Toggle, Search & Filter Chips
+   ========================================================================== */
+
+.brew-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-3);
+  margin-bottom: var(--brew-space-6);
+}
+
+@media (min-width: 768px) {
+  .brew-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.brew-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+}
+
+.brew-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brew-label {
+  font-size: var(--brew-text-sm);
+  font-weight: 600;
+  color: var(--brew-text);
+}
+
+.brew-field-error {
+  font-size: var(--brew-text-sm);
+  color: var(--brew-error);
+  font-weight: 500;
+  margin: 0;
+}
+
+.brew-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--brew-touch-target);
+  padding: var(--brew-space-2) var(--brew-space-4);
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border-control);
+  border-radius: var(--brew-radius-sm);
+  color: var(--brew-text);
+  font-size: var(--brew-text-base);
+  transition: border-color var(--brew-transition), box-shadow var(--brew-transition);
+}
+
+.brew-input::placeholder {
+  color: var(--brew-text-muted);
+}
+
+.brew-input:hover {
+  border-color: var(--brew-text-muted);
+}
+
+.brew-input[aria-invalid="true"] {
+  border-color: var(--brew-error);
+  background-color: var(--brew-error-bg);
+}
+
+.brew-input--search {
+  padding-left: 42px;
+}
+
+.brew-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.brew-password-wrap .brew-input {
+  padding-right: 76px;
+}
+
+.brew-password-toggle {
+  position: absolute;
+  right: 2px;
+  min-height: var(--brew-touch-target);
+  min-width: var(--brew-touch-target);
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--brew-radius-sm);
+  background: transparent;
+  color: var(--brew-primary);
+  font-size: var(--brew-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brew-password-toggle:hover {
+  background-color: var(--brew-bg-subtle);
+}
+
+.brew-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--brew-text-muted);
+  pointer-events: none;
+}
+
+.brew-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--brew-space-2);
+}
+
+.brew-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--brew-space-1);
+  min-height: var(--brew-touch-target);
+  max-width: 100%;
+  padding: var(--brew-space-2) var(--brew-space-4);
+  border-radius: var(--brew-radius-full);
+  border: 1px solid var(--brew-border-control);
+  background-color: var(--brew-surface);
+  color: var(--brew-text);
+  font-size: var(--brew-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--brew-transition), border-color var(--brew-transition);
+}
+
+.brew-chip:hover:not(:disabled) {
+  background-color: var(--brew-bg-subtle);
+}
+
+.brew-chip:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.brew-chip--active,
+.brew-chip[aria-pressed="true"] {
+  background-color: var(--brew-primary);
+  border-color: var(--brew-primary);
+  color: var(--brew-on-primary);
+}
+
+/* ==========================================================================
+   Product Card & Surface Card (§12.6)
+   ========================================================================== */
+
+.brew-card {
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-md);
+  box-shadow: var(--brew-shadow-sm);
+  padding: var(--brew-space-4);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 768px) {
+  .brew-card {
+    padding: var(--brew-space-6);
+  }
+}
+
+.brew-product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-md);
+  overflow: hidden;
+  box-shadow: var(--brew-shadow-sm);
+  transition: transform var(--brew-transition), box-shadow var(--brew-transition), border-color var(--brew-transition);
+}
+
+.brew-product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--brew-shadow-md);
+  border-color: #C9BEB0;
+}
+
+.brew-product-card--unavailable {
+  background-color: var(--brew-surface-muted);
+}
+
+.brew-product-card--unavailable .brew-product-media {
+  opacity: 0.72;
+  filter: grayscale(25%);
+}
+
+.brew-product-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--brew-bg-subtle);
+  overflow: hidden;
+  border-bottom: 1px solid var(--brew-border);
+}
+
+.brew-product-media img,
+.brew-product-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brew-product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: var(--brew-space-2);
+  padding: var(--brew-space-3);
+}
+
+@media (min-width: 640px) {
+  .brew-product-body {
+    padding: var(--brew-space-4);
+  }
+}
+
+.brew-product-title {
+  margin: 0;
+  font-size: var(--brew-text-base);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--brew-text);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .brew-product-title {
+    font-size: var(--brew-text-lg);
+  }
+}
+
+.brew-product-desc {
+  margin: 0;
+  font-size: var(--brew-text-sm);
+  color: var(--brew-text-muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.brew-product-footer {
+  margin-top: auto;
+  padding-top: var(--brew-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-2);
+  min-width: 0;
+}
+
+.brew-product-footer .brew-btn {
+  width: 100%;
+  padding-inline: var(--brew-space-3);
+}
+
+@media (min-width: 480px) {
+  .brew-product-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brew-product-footer .brew-btn {
+    width: auto;
+  }
+}
+
+/* ==========================================================================
+   Status Badges (Text + Icon required, never color alone - §12.2)
+   ========================================================================== */
+
+.brew-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--brew-radius-full);
+  border: 1px solid transparent;
+  font-size: var(--brew-text-xs);
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  width: fit-content;
+}
+
+.brew-badge svg {
+  flex-shrink: 0;
+}
+
+.brew-badge--success {
+  color: var(--brew-success);
+  background-color: var(--brew-success-bg);
+  border-color: var(--brew-success-border);
+}
+
+.brew-badge--warning {
+  color: var(--brew-warning);
+  background-color: var(--brew-warning-bg);
+  border-color: var(--brew-warning-border);
+}
+
+.brew-badge--error {
+  color: var(--brew-error);
+  background-color: var(--brew-error-bg);
+  border-color: var(--brew-error-border);
+}
+
+.brew-badge--neutral {
+  color: var(--brew-text);
+  background-color: var(--brew-bg-subtle);
+  border-color: var(--brew-border);
+}
+
+/* ==========================================================================
+   Product Detail, OptionGroup & QuantityStepper (§12.4 - §12.6)
+   ========================================================================== */
+
+.brew-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--brew-space-2);
+  margin-block: var(--brew-space-4);
+  font-size: var(--brew-text-sm);
+  color: var(--brew-text-muted);
+}
+
+.brew-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--brew-space-2);
+  min-height: var(--brew-touch-target);
+  padding: 0 var(--brew-space-3);
+  border-radius: var(--brew-radius-sm);
+  border: 1px solid var(--brew-border-control);
+  background-color: var(--brew-surface);
+  color: var(--brew-primary);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--brew-transition), border-color var(--brew-transition);
+}
+
+.brew-back-link:hover {
+  background-color: var(--brew-bg-subtle);
+}
+
+.brew-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--brew-space-6);
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-lg);
+  padding: var(--brew-space-4);
+  box-shadow: var(--brew-shadow-sm);
+}
+
+@media (min-width: 768px) {
+  .brew-detail-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--brew-space-8);
+    padding: var(--brew-space-8);
+  }
+}
+
+.brew-detail-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--brew-radius-md);
+  background-color: var(--brew-bg-subtle);
+  border: 1px solid var(--brew-border);
+  overflow: hidden;
+}
+
+.brew-detail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-4);
+  min-width: 0;
+}
+
+.brew-detail-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2vw + 1rem, 2.25rem);
+  line-height: 1.2;
+  color: var(--brew-text);
+  overflow-wrap: anywhere;
+}
+
+.brew-detail-price {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--brew-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.brew-detail-divider {
+  border: 0;
+  border-top: 1px solid var(--brew-border);
+  margin: var(--brew-space-1) 0;
+}
+
+.brew-option-preview {
+  padding: var(--brew-space-4);
+  background-color: var(--brew-bg);
+  border: 1px dashed var(--brew-border);
+  border-radius: var(--brew-radius-md);
+}
+
+.brew-option-group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-2);
+}
+
+.brew-option-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brew-space-2);
+  font-weight: 600;
+  font-size: var(--brew-text-sm);
+  color: var(--brew-text);
+  width: 100%;
+  margin-bottom: var(--brew-space-1);
+}
+
+.brew-option-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--brew-space-2);
+}
+
+.brew-option-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--brew-touch-target);
+  max-width: 100%;
+  padding: var(--brew-space-2) var(--brew-space-3);
+  border-radius: var(--brew-radius-sm);
+  border: 1px solid var(--brew-border-control);
+  background-color: var(--brew-surface);
+  color: var(--brew-text);
+  font-size: var(--brew-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--brew-transition), border-color var(--brew-transition);
+}
+
+.brew-option-pill:hover:not(:disabled) {
+  border-color: var(--brew-primary);
+  background-color: var(--brew-bg);
+}
+
+.brew-option-pill--selected,
+.brew-option-pill[aria-pressed="true"],
+.brew-option-pill[aria-checked="true"] {
+  background-color: var(--brew-primary);
+  border-color: var(--brew-primary);
+  color: var(--brew-on-primary);
+  font-weight: 600;
+}
+
+.brew-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--brew-border-control);
+  border-radius: var(--brew-radius-sm);
+  background-color: var(--brew-surface);
+  overflow: hidden;
+  width: fit-content;
+}
+
+.brew-stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--brew-touch-target);
+  min-height: var(--brew-touch-target);
+  border: 0;
+  background-color: transparent;
+  color: var(--brew-primary);
+  font-weight: 700;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.brew-stepper-btn:hover:not(:disabled) {
+  background-color: var(--brew-bg-subtle);
+}
+
+.brew-stepper-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.brew-stepper-val {
+  min-width: 40px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Cart, Summary Card, Checkout & Order Timeline (§12.4 - §12.6)
+   ========================================================================== */
+
+.brew-cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--brew-space-3);
+  padding: var(--brew-space-4);
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-md);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 640px) {
+  .brew-cart-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.brew-summary-card {
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-lg);
+  padding: var(--brew-space-4);
+  box-shadow: var(--brew-shadow-sm);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 960px) {
+  .brew-summary-card {
+    position: sticky;
+    top: 84px;
+    padding: var(--brew-space-6);
+  }
+}
+
+.brew-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--brew-space-3);
+  padding-block: 6px;
+}
+
+.brew-summary-total {
+  border-top: 1px solid var(--brew-border);
+  margin-top: var(--brew-space-3);
+  padding-top: var(--brew-space-3);
+  font-size: var(--brew-text-lg);
+  font-weight: 700;
+  color: var(--brew-primary);
+}
+
+.brew-sticky-bar {
+  position: sticky;
+  bottom: 64px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brew-space-3);
+  padding: var(--brew-space-3) var(--brew-space-4);
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-md);
+  box-shadow: var(--brew-shadow-md);
+  margin-top: var(--brew-space-4);
+}
+
+@media (min-width: 768px) {
+  .brew-sticky-bar {
+    display: none;
+  }
+}
+
+.brew-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--brew-space-3);
+}
+
+@media (min-width: 768px) {
+  .brew-timeline {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.brew-timeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--brew-space-3);
+  border-radius: var(--brew-radius-sm);
+  border: 1px solid var(--brew-border);
+  background-color: var(--brew-surface-muted);
+  color: var(--brew-text-muted);
+}
+
+.brew-timeline-step--done {
+  background-color: var(--brew-success-bg);
+  border-color: var(--brew-success-border);
+  color: var(--brew-success);
+}
+
+.brew-timeline-step--current {
+  background-color: var(--brew-surface);
+  border-color: var(--brew-primary);
+  box-shadow: 0 0 0 2px rgba(62, 39, 35, 0.14);
+  color: var(--brew-primary);
+  font-weight: 600;
+}
+
+.brew-timeline-step--cancelled {
+  background-color: var(--brew-error-bg);
+  border-color: var(--brew-error-border);
+  color: var(--brew-error);
+}
+
+/* ==========================================================================
+   Auth Pages (§12.4 Login / Register / Account)
+   ========================================================================== */
+
+.brew-auth-wrap {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--brew-space-6);
+}
+
+.brew-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-lg);
+  padding: var(--brew-space-6);
+  box-shadow: var(--brew-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-4);
+}
+
+.brew-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--brew-space-1);
+  padding: var(--brew-space-1);
+  border-radius: var(--brew-radius-sm);
+  background-color: var(--brew-bg);
+  border: 1px solid var(--brew-border);
+}
+
+.brew-tab {
+  min-height: var(--brew-touch-target);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--brew-text-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brew-tab[aria-selected="true"] {
+  background-color: var(--brew-surface);
+  color: var(--brew-primary);
+  box-shadow: var(--brew-shadow-sm);
+}
+
+/* ==========================================================================
+   Staff / Admin / Owner Portal Shell, Kanban, KPI, DataTable & Modal (§12.4-12.6)
+   ========================================================================== */
+
+.brew-portal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--brew-space-6);
+  margin-top: var(--brew-space-4);
+}
+
+@media (min-width: 960px) {
+  .brew-portal {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.brew-sidebar {
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-md);
+  padding: var(--brew-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-1);
+}
+
+.brew-sidebar-mobile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brew-space-2);
+}
+
+@media (min-width: 960px) {
+  .brew-sidebar-mobile-bar {
+    display: none;
+  }
+}
+
+.brew-sidebar-nav {
+  display: none;
+  flex-direction: column;
+  gap: var(--brew-space-1);
+}
+
+.brew-sidebar--open .brew-sidebar-nav {
+  display: flex;
+  margin-top: var(--brew-space-2);
+}
+
+@media (min-width: 960px) {
+  .brew-sidebar-nav {
+    display: flex;
+  }
+}
+
+.brew-portal-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-6);
+}
+
+.brew-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: var(--brew-space-4);
+}
+
+@media (min-width: 600px) {
+  .brew-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .brew-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.brew-kpi-card {
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-md);
+  padding: var(--brew-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.brew-kpi-value {
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--brew-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.brew-kanban {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--brew-space-4);
+}
+
+@media (min-width: 900px) {
+  .brew-kanban {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.brew-kanban-col {
+  background-color: var(--brew-bg-subtle);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-md);
+  padding: var(--brew-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-3);
+  min-width: 0;
+}
+
+.brew-order-card {
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-sm);
+  padding: var(--brew-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-2);
+  box-shadow: var(--brew-shadow-sm);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* DataTable wrapper prevents page-level horizontal overflow on 360px mobile */
+.brew-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-md);
+}
+
+.brew-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--brew-text-sm);
+}
+
+.brew-table th,
+.brew-table td {
+  padding: var(--brew-space-3) var(--brew-space-4);
+  border-bottom: 1px solid var(--brew-border);
+  vertical-align: middle;
+}
+
+.brew-table th {
+  background-color: var(--brew-bg-subtle);
+  color: var(--brew-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brew-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.brew-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: rgba(36, 28, 24, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--brew-space-4);
+}
+
+.brew-modal-backdrop[hidden] {
+  display: none;
+}
+
+.brew-modal {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-lg);
+  padding: var(--brew-space-6);
+  box-shadow: var(--brew-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-4);
+}
+
+/* ==========================================================================
+   Async States: Loading Skeleton, Empty State, Error Alert
+   ========================================================================== */
+
+@keyframes brew-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.brew-skeleton {
+  background: linear-gradient(90deg, var(--brew-bg-subtle) 25%, #F4EFE6 50%, var(--brew-bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: brew-shimmer 1.5s infinite linear;
+  border-radius: var(--brew-radius-sm);
+}
+
+.brew-state-box {
+  background-color: var(--brew-surface);
+  border: 1px solid var(--brew-border);
+  border-radius: var(--brew-radius-lg);
+  padding: var(--brew-space-8) var(--brew-space-4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--brew-space-3);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.brew-alert {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brew-space-3);
+  padding: var(--brew-space-4);
+  border-radius: var(--brew-radius-md);
+  border: 1px solid var(--brew-border);
+  background-color: var(--brew-surface);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 640px) {
+  .brew-alert {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.brew-alert--error {
+  background-color: var(--brew-error-bg);
+  border-color: var(--brew-error-border);
+  color: var(--brew-error);
+}
+
+.brew-alert--warning {
+  background-color: var(--brew-warning-bg);
+  border-color: var(--brew-warning-border);
+  color: var(--brew-warning);
+}
+
+.brew-alert--success {
+  background-color: var(--brew-success-bg);
+  border-color: var(--brew-success-border);
+  color: var(--brew-success);
+}
+
+.brew-trace-code {
+  font-family: var(--brew-font-mono);
+  font-size: var(--brew-text-xs);
+  background-color: rgba(36, 28, 24, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+.brew-trace-code.whitespace-nowrap {
+  word-break: normal;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Pagination (NFR-004)
+   ========================================================================== */
+
+.brew-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brew-space-3);
+  margin-top: var(--brew-space-8);
+  padding-top: var(--brew-space-4);
+  border-top: 1px solid var(--brew-border);
+}
+
+.brew-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--brew-space-2);
+}
+
+/* ==========================================================================
+   Footer & Store Info
+   ========================================================================== */
+
+.brew-footer {
+  background-color: var(--brew-primary);
+  color: var(--brew-on-primary);
+  padding-top: var(--brew-space-8);
+  padding-bottom: calc(var(--brew-space-16) + var(--brew-space-8) + env(safe-area-inset-bottom, 0px));
+  margin-top: var(--brew-space-12);
+}
+
+@media (min-width: 768px) {
+  .brew-footer {
+    padding-bottom: var(--brew-space-8);
+  }
+}
+
+.brew-footer a {
+  color: var(--brew-color-cream-100);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--brew-touch-target);
+  padding-inline: var(--brew-space-1);
+  border-radius: 4px;
+}
+
+.brew-footer a:hover {
+  color: var(--brew-on-primary);
+}
+
+.brew-footer-muted {
+  color: #E7DDD3;
+  font-size: var(--brew-text-sm);
+}
+} /* end @layer components */
+
+/* ==========================================================================
+   Reduced Motion Preference (WCAG 2.2 AA)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :where(html) {
+    scroll-behavior: auto;
+  }
+
+  .brew-skeleton {
+    animation: none;
+  }
+
+  .brew-btn,
+  .brew-product-card,
+  .brew-nav-link,
+  .brew-bottom-nav-item,
+  .brew-back-link,
+  .brew-option-pill,
+  .brew-chip,
+  .brew-input {
+    transition: none;
+  }
+
+  .brew-product-card:hover {
+    transform: none;
+  }
+
+  .brew-logo-mark,
+  .brew-brand:hover .brew-logo-mark {
+    transition: none;
+    transform: none;
+  }
+}
+
+.brew-category-filter {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-weight: 650;
+}
+.brew-category-filter select { flex: 1; min-width: 0; }
+.brew-hero-photo {
+  display: block;
+  width: 100%;
+  height: clamp(12rem, 28vw, 21rem);
+  object-fit: cover;
+  border-radius: var(--brew-radius-md);
+}
+.brew-menu-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .5rem 1rem;
+  padding: 1rem;
+  border-radius: var(--brew-radius-md);
+  background: var(--brew-bg-subtle);
+  font-size: .92rem;
+}
+.brew-menu-facts dt { font-weight: 700; }
+.brew-menu-facts dd { margin: 0; }
+@keyframes brew-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.brew-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 2.2px solid currentColor;
+  border-right-color: transparent;
+  animation: brew-spin 650ms linear infinite;
+  flex-shrink: 0;
+}
+
+.brew-divider-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--brew-text-muted);
+  font-size: var(--brew-text-xs);
+  font-weight: 600;
+}
+.brew-divider-or::before,
+.brew-divider-or::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--brew-border);
+}
+
+@media (max-width: 640px) {
+  .brew-detail-panel .brew-chip, .brew-toolbar .brew-chip { min-height: 44px; }
+  .brew-detail-panel .brew-btn { flex-grow: 1; }
+}
+
+
+/* ==========================================================================
+   Figma "Brewshop" theme (figma.com/make/NQjH4w51Pb4TAVYuHxhdWG)
+   High-contrast WCAG 2.2 AA adaptation: warm oat canvas (#FAF7F0), crisp white
+   surfaces & controls with visible borders, roasted-espresso pill buttons,
+   scrim-protected full-bleed hero, and distinct card badges.
+   Kept inside @layer components so Tailwind utilities still override.
+   ========================================================================== */
+@layer components {
+  /* ---- Header ---------------------------------------------------------- */
+  .brew-header {
+    background-color: rgba(255, 252, 246, 0.96);
+    border-bottom: 1px solid #D5C9B8;
+    box-shadow: 0 1px 8px rgba(48, 35, 29, 0.05);
+  }
+
+  .brew-header-inner {
+    min-height: 68px;
+    flex-wrap: nowrap;
+  }
+
+  @media (min-width: 768px) {
+    .brew-header-inner {
+      min-height: 84px;
+    }
+  }
+
+  .brew-brand {
+    color: var(--brew-text);
+  }
+
+  .brew-brand-logo {
+    gap: 8px;
+  }
+
+  .brew-logo-mark {
+    border-radius: 0;
+    box-shadow: none;
+    width: 35px;
+    height: 35px;
+  }
+
+  .brew-brand:hover .brew-logo-mark {
+    box-shadow: none;
+  }
+
+  .brew-brand-name {
+    font-family: var(--brew-font-display);
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: -0.04em;
+    color: inherit;
+    padding-bottom: 3px;
+  }
+
+  @media (min-width: 768px) {
+    .brew-logo-mark {
+      width: 42px;
+      height: 42px;
+    }
+
+    .brew-brand-name {
+      font-size: 27px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .brew-brand-name {
+      font-size: 30px;
+    }
+  }
+
+  .brew-brand-logo--on-dark {
+    color: var(--brew-color-oat-50);
+  }
+
+  .brew-nav {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 4px;
+    margin-left: 3%;
+  }
+
+  @media (min-width: 1024px) {
+    .brew-nav {
+      gap: 16px;
+    }
+  }
+
+  .brew-nav-spacer {
+    flex: 1 1 auto;
+  }
+
+  .brew-nav-link {
+    position: relative;
+    border-radius: 8px;
+    padding: 0 12px;
+    background: transparent;
+    color: #4A382F;
+    font-weight: 600;
+  }
+
+  .brew-nav-link:hover {
+    background: rgba(57, 37, 31, 0.06);
+    color: var(--brew-text);
+  }
+
+  .brew-nav-link[aria-current="page"],
+  .brew-nav-link--active {
+    background: transparent;
+    color: var(--brew-primary);
+    font-weight: 700;
+  }
+
+  .brew-nav-link[aria-current="page"]::after,
+  .brew-nav-link--active::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 5px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--brew-primary);
+  }
+
+  .brew-nav-account {
+    gap: 8px;
+  }
+
+  .brew-nav-account svg {
+    flex: none;
+  }
+
+  .brew-nav-account[aria-current="page"]::after,
+  .brew-nav-account.brew-nav-link--active::after {
+    left: 41px;
+  }
+
+  .brew-nav-cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: var(--brew-touch-target);
+    padding: 10px 20px;
+    margin-left: 10px;
+    border-radius: var(--brew-radius-full);
+    background: var(--brew-primary);
+    color: #FFFFFF;
+    border: 1px solid var(--brew-primary);
+    box-shadow: 0 2px 8px rgba(57, 37, 31, 0.2);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--brew-transition), transform 120ms ease;
+  }
+
+  .brew-nav-cart:hover {
+    background: var(--brew-primary-hover);
+    border-color: var(--brew-primary-hover);
+    color: #FFFFFF;
+  }
+
+  .brew-nav-cart:active {
+    transform: scale(0.97);
+  }
+
+  .brew-nav-cart svg {
+    flex: none;
+  }
+
+  /* ---- Buttons, chips & inputs: high-contrast pill & rounded controls -- */
+  .brew-btn {
+    border-radius: var(--brew-radius-full);
+    padding-inline: var(--brew-space-6);
+    font-weight: 600;
+  }
+
+  .brew-btn--primary {
+    background-color: var(--brew-primary);
+    border-color: var(--brew-primary);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(57, 37, 31, 0.18);
+  }
+
+  .brew-btn--primary:hover:not(:disabled) {
+    background-color: var(--brew-primary-hover);
+    border-color: var(--brew-primary-hover);
+    color: #FFFFFF;
+  }
+
+  .brew-btn--secondary {
+    background-color: #FFFFFF;
+    border: 1.5px solid #8C7B6E;
+    color: var(--brew-text);
+    box-shadow: 0 1px 2px rgba(48, 35, 29, 0.06);
+  }
+
+  .brew-btn--secondary:hover:not(:disabled) {
+    background-color: #EFE6D8;
+    border-color: var(--brew-primary);
+    color: var(--brew-primary);
+  }
+
+  .brew-btn--ghost {
+    background-color: rgba(57, 37, 31, 0.06);
+    border: 1px solid rgba(57, 37, 31, 0.22);
+    color: var(--brew-text);
+  }
+
+  .brew-btn--ghost:hover:not(:disabled) {
+    background-color: #EFE6D8;
+    border-color: var(--brew-primary);
+  }
+
+  .brew-btn--ghost-danger {
+    background-color: #FEF2F2;
+    border: 1px solid #F87171;
+    color: #991B1B;
+  }
+
+  .brew-btn--ghost-danger:hover:not(:disabled) {
+    background-color: #FEE2E2;
+    border-color: #DC2626;
+    color: #7F1D1D;
+  }
+
+  .brew-back-link {
+    border-radius: var(--brew-radius-full);
+    border: 1.5px solid #8C7B6E;
+    background-color: #FFFFFF;
+    color: var(--brew-text);
+    padding-inline: 16px;
+    box-shadow: 0 1px 2px rgba(48, 35, 29, 0.05);
+  }
+
+  .brew-back-link:hover {
+    background-color: #EFE6D8;
+    border-color: var(--brew-primary);
+  }
+
+  .brew-chip {
+    border: 1.5px solid #9A897C;
+    background-color: #FFFFFF;
+    color: var(--brew-text);
+    font-size: 14px;
+    font-weight: 600;
+    padding-inline: 18px;
+    box-shadow: 0 1px 2px rgba(48, 35, 29, 0.05);
+  }
+
+  .brew-chip:hover:not(:disabled) {
+    background-color: #EFE6D8;
+    border-color: var(--brew-primary);
+  }
+
+  .brew-chip--active,
+  .brew-chip[aria-pressed="true"],
+  .brew-chip[aria-selected="true"] {
+    background-color: var(--brew-primary);
+    border-color: var(--brew-primary);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(57, 37, 31, 0.22);
+  }
+
+  .brew-chip--active:hover:not(:disabled),
+  .brew-chip[aria-pressed="true"]:hover:not(:disabled),
+  .brew-chip[aria-selected="true"]:hover:not(:disabled) {
+    background-color: var(--brew-primary-hover);
+    border-color: var(--brew-primary-hover);
+    color: #FFFFFF;
+  }
+
+  .brew-input {
+    border-radius: 10px;
+    border: 1.5px solid #9A897C;
+    background-color: #FFFFFF;
+    color: var(--brew-text);
+  }
+
+  .brew-input:hover {
+    border-color: #5C4F46;
+  }
+
+  .brew-input:focus {
+    border-color: var(--brew-primary);
+  }
+
+  .brew-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--brew-touch-target);
+    padding: 0 16px;
+    border-radius: var(--brew-radius-full);
+    border: 1.5px solid #8C7B6E;
+    background-color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brew-text);
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(48, 35, 29, 0.05);
+    transition: background-color var(--brew-transition), border-color var(--brew-transition);
+  }
+
+  .brew-text-link:hover {
+    background-color: #EFE6D8;
+    border-color: var(--brew-primary);
+    color: var(--brew-primary);
+  }
+
+  /* ---- Hero (full-bleed photo with protective contrast scrim) ---------- */
+  .brew-hero {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    width: 100vw;
+    margin: 0 calc(50% - 50vw) var(--brew-space-8);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--brew-color-hero-ink) url('/images/hero.webp') center 46% / cover no-repeat;
+    color: #FFF9EF;
+  }
+
+  .brew-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      95deg,
+      rgba(16, 10, 7, 0.92) 0%,
+      rgba(22, 14, 9, 0.84) 44%,
+      rgba(22, 14, 9, 0.42) 74%,
+      rgba(16, 10, 7, 0.56) 100%
+    );
+  }
+
+  .brew-hero-inner {
+    position: relative;
+    width: 87%;
+    max-width: var(--brew-container-max);
+    margin-inline: auto;
+    min-height: clamp(460px, 36vw, 560px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: 52px;
+  }
+
+  .brew-hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: #F4DFBE;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  .brew-hero-eyebrow::before {
+    content: '';
+    width: 38px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .brew-hero .brew-display-title {
+    margin: 18px 0 20px;
+    font-family: var(--brew-font-display);
+    font-weight: 600;
+    font-size: clamp(44px, 5vw, 76px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    text-shadow: 0 2px 16px rgba(10, 6, 4, 0.55);
+  }
+
+  .brew-hero .brew-display-title em {
+    color: #F5D7A8;
+  }
+
+  .brew-hero .brew-hero-subtitle {
+    margin: 0;
+    max-width: 44ch;
+    font-size: clamp(16px, 1.25vw, 19px);
+    font-weight: 500;
+    color: #F7F1E8;
+    text-shadow: 0 1px 10px rgba(10, 6, 4, 0.55);
+  }
+
+  .brew-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 48px;
+    margin-top: 28px;
+    padding: 13px 28px;
+    border-radius: var(--brew-radius-full);
+    background: #FFF9EF;
+    color: #2B1A17;
+    border: 1.5px solid #F5D7A8;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color var(--brew-transition), transform 120ms ease;
+  }
+
+  .brew-hero-cta:hover {
+    background: #F3DAB2;
+    color: #241512;
+  }
+
+  .brew-hero-cta:active {
+    transform: scale(0.97);
+  }
+
+  .brew-hero-cta:focus-visible {
+    outline-color: #FFF9EF;
+  }
+
+  .brew-hero-stamp {
+    position: absolute;
+    right: 0;
+    bottom: 8%;
+    width: clamp(92px, 8.5vw, 128px);
+    padding: 6px;
+    border-radius: 9999px;
+    background: rgba(20, 13, 9, 0.56);
+    backdrop-filter: blur(4px);
+    transform: rotate(-16deg);
+    color: #FFF6E5;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  }
+
+  @media (max-width: 1020px) {
+    .brew-hero {
+      background-position: 40% center;
+    }
+
+    .brew-hero-inner {
+      width: 91%;
+      min-height: 410px;
+    }
+
+    .brew-hero .brew-display-title {
+      font-size: clamp(38px, 5.5vw, 58px);
+    }
+
+    .brew-hero .brew-hero-subtitle {
+      max-width: 42ch;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .brew-hero {
+      background-position: 45% center;
+    }
+
+    .brew-hero-inner {
+      padding-block: 40px;
+    }
+
+    .brew-hero-eyebrow {
+      font-size: 11px;
+    }
+
+    .brew-hero .brew-hero-subtitle {
+      font-size: 15px;
+    }
+
+    .brew-hero-stamp {
+      width: 80px;
+    }
+
+    .brew-hero-cta {
+      margin-top: 20px;
+      padding: 11px 22px;
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .brew-hero {
+      background-color: #0C0806;
+      background-position: 77% bottom;
+      background-size: auto 68%;
+    }
+
+    .brew-hero::before {
+      background: linear-gradient(
+        180deg,
+        rgba(16, 11, 8, 0.96) 0%,
+        rgba(16, 11, 8, 0.88) 46%,
+        rgba(16, 11, 8, 0.45) 75%,
+        rgba(16, 11, 8, 0.62) 100%
+      );
+    }
+
+    .brew-hero-inner {
+      justify-content: flex-start;
+      min-height: 520px;
+      padding-top: 34px;
+    }
+
+    .brew-hero .brew-display-title {
+      margin: 14px 0;
+      font-size: clamp(36px, 10vw, 48px);
+    }
+
+    .brew-hero .brew-hero-subtitle {
+      max-width: 300px;
+    }
+
+    .brew-hero-stamp {
+      left: 0;
+      right: auto;
+      bottom: 5%;
+    }
+
+    .brew-hero-cta {
+      margin-top: 16px;
+    }
+  }
+
+  /* ---- Section titles -------------------------------------------------- */
+  .brew-section-title {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.35;
+    color: var(--brew-text);
+  }
+
+  @media (min-width: 768px) {
+    .brew-section-title {
+      font-size: 30px;
+    }
+  }
+
+  /* ---- Menu cards ------------------------------------------------------ */
+  .brew-catalog-grid {
+    gap: 28px 16px;
+  }
+
+  @media (min-width: 768px) {
+    .brew-catalog-grid {
+      gap: 32px 24px;
+    }
+  }
+
+  .brew-product-card {
+    background: #FFFFFF;
+    border: 1px solid #D8CEC0;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(48, 35, 29, 0.06);
+    overflow: hidden;
+    transition: transform var(--brew-transition), box-shadow var(--brew-transition), border-color var(--brew-transition);
+  }
+
+  .brew-product-card:hover {
+    transform: translateY(-2px);
+    border-color: #A99787;
+    box-shadow: 0 8px 22px rgba(48, 35, 29, 0.11);
+  }
+
+  .brew-product-card--unavailable {
+    background: #F6F2EB;
+  }
+
+  .brew-product-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .brew-product-media {
+    border: 0;
+    border-bottom: 1px solid #E5DDD0;
+    border-radius: 0;
+    background-color: #E5DBD0;
+  }
+
+  .brew-product-media img {
+    transition: transform 0.45s;
+  }
+
+  .brew-product-link:hover .brew-product-media img {
+    transform: scale(1.045);
+  }
+
+  .brew-product-badge {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 40px;
+    padding-inline: 10px;
+    border-radius: var(--brew-radius-full);
+    background: var(--brew-primary);
+    color: #FFFFFF;
+    border: 2px solid #FFF9EF;
+    box-shadow: 0 4px 12px rgba(24, 16, 12, 0.28);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .brew-product-badge--soldout {
+    background: #991B1B;
+    color: #FFFFFF;
+    border-color: #FEF2F2;
+  }
+
+  .brew-product-badge svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .brew-product-body {
+    gap: 4px;
+    padding: 14px 16px 16px;
+  }
+
+  .brew-product-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 8px;
+  }
+
+  .brew-product-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--brew-text);
+  }
+
+  .brew-product-row .brew-price {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--brew-primary);
+  }
+
+  .brew-product-meta {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--brew-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .brew-product-meta--warn {
+    color: #991B1B;
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .brew-product-title {
+      font-size: 18px;
+    }
+
+    .brew-product-row .brew-price {
+      font-size: 17px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .brew-product-card {
+      border-radius: 12px;
+    }
+
+    .brew-product-badge {
+      min-width: 34px;
+      height: 34px;
+      right: 8px;
+      bottom: 8px;
+      padding-inline: 8px;
+      font-size: 12px;
+    }
+
+    .brew-product-badge svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .brew-product-body {
+      padding: 12px;
+    }
+
+    .brew-product-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* ---- Store info footer band ----------------------------------------- */
+  .brew-store {
+    background-color: #EAE1D3;
+    border-top: 1px solid #D0C3B2;
+    color: var(--brew-text);
+    padding-top: 0;
+  }
+
+  .brew-store a {
+    color: var(--brew-primary);
+    font-weight: 600;
+  }
+
+  .brew-store a:hover {
+    color: var(--brew-primary-hover);
+  }
+
+  .brew-store-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 44px;
+  }
+
+  .brew-store-inner > div {
+    max-width: 46ch;
+  }
+
+  .brew-store-title {
+    margin: 0;
+    font-family: var(--brew-font-display);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--brew-primary);
+  }
+
+  .brew-store-info {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .brew-store-info li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brew-store-info svg {
+    flex: none;
+    color: var(--brew-primary);
+  }
+
+  .brew-store-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: 12px 0;
+    border-top: 1px solid #CFC2B1;
+    font-size: 14px;
+  }
+
+  /* ---- Mobile tab bar -------------------------------------------------- */
+  .brew-bottom-nav {
+    background-color: #FFFFFF;
+    border-top: 1px solid #D5C9B8;
+    box-shadow: 0 -4px 16px rgba(48, 35, 29, 0.08);
+    padding-top: 6px;
+  }
+
+  .brew-bottom-nav-item {
+    gap: 3px;
+    color: #5C4F46;
+    font-weight: 600;
+    border-radius: 10px;
+  }
+
+  .brew-bottom-nav-item svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+  }
+
+  .brew-bottom-nav-item[aria-current="page"],
+  .brew-bottom-nav-item--active {
+    background-color: #EFE6D8;
+    color: var(--brew-primary);
+    font-weight: 700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brew-product-media img,
+  .brew-nav-cart,
+  .brew-hero-cta {
+    transition: none;
+  }
+
+  .brew-product-link:hover .brew-product-media img {
+    transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   Interactive Button Response: Ripple Wave, Press Hold, Shake & Visual Toast
+   Ensures every click/tap gives immediate physical & visual feedback, even when
+   localhost API calls finish in <20ms or when clicking instant UI controls.
+   ========================================================================== */
+@keyframes brew-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes brew-shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes brew-pop-scale {
+  0% { transform: scale(0.84); }
+  55% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+@keyframes brew-toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@layer components {
+  .brew-btn,
+  .brew-chip,
+  .brew-nav-link,
+  .brew-nav-cart,
+  .brew-hero-cta,
+  .brew-back-link,
+  .brew-text-link,
+  .brew-bottom-nav-item {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 130ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  /* Held for ~170ms on pointerdown so quick mouse clicks visibly register */
+  .brew-btn:active:not(:disabled),
+  .brew-btn.is-pressing:not(:disabled),
+  .brew-nav-cart:active,
+  .brew-nav-cart.is-pressing,
+  .brew-hero-cta:active,
+  .brew-hero-cta.is-pressing,
+  .brew-back-link:active,
+  .brew-back-link.is-pressing,
+  .brew-text-link:active,
+  .brew-text-link.is-pressing {
+    transform: scale(0.955) translateY(1px);
+  }
+
+  .brew-chip:active:not(:disabled),
+  .brew-chip.is-pressing:not(:disabled),
+  .brew-nav-link:active,
+  .brew-nav-link.is-pressing,
+  .brew-bottom-nav-item:active:not(:disabled),
+  .brew-bottom-nav-item.is-pressing:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .brew-product-card.is-pressing,
+  .brew-product-card:active {
+    transform: scale(0.985);
+  }
+
+  .brew-btn--primary.is-pressing:not(:disabled),
+  .brew-nav-cart.is-pressing {
+    box-shadow: 0 0 0 4px rgba(57, 37, 31, 0.22);
+  }
+
+  .brew-btn--secondary.is-pressing:not(:disabled),
+  .brew-chip.is-pressing:not(:disabled),
+  .brew-back-link.is-pressing,
+  .brew-text-link.is-pressing {
+    background-color: #E8DEC9;
+    border-color: var(--brew-primary);
+    box-shadow: 0 0 0 3px rgba(57, 37, 31, 0.14);
+  }
+
+  .brew-btn--danger.is-pressing:not(:disabled),
+  .brew-btn--ghost-danger.is-pressing:not(:disabled) {
+    box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.2);
+  }
+
+  .brew-btn--success-flash {
+    background-color: #166534 !important;
+    border-color: #166534 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(22, 101, 52, 0.28) !important;
+  }
+
+  .brew-ripple {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background-color: currentColor;
+    opacity: 0;
+    animation: brew-ripple-expand 480ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  }
+
+  .brew-shake {
+    animation: brew-shake-x 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+
+  .brew-qty-pop {
+    display: inline-block;
+    animation: brew-pop-scale 240ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+
+  /* Summary / accordion tactile header */
+  .brew-details-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    border-radius: 8px;
+    padding: 4px 6px;
+    margin: -4px -6px;
+    transition: background-color 150ms ease, transform 120ms ease;
+  }
+
+  .brew-details-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .brew-details-summary:hover {
+    background-color: rgba(57, 37, 31, 0.06);
+  }
+
+  .brew-details-summary:active,
+  .brew-details-summary.is-pressing {
+    transform: scale(0.985);
+    background-color: rgba(57, 37, 31, 0.1);
+  }
+
+  .brew-details-chevron {
+    flex-shrink: 0;
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  details[open] .brew-details-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Floating visual feedback toast */
+  .brew-toast-stack {
+    position: fixed;
+    right: 16px;
+    bottom: 80px;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: min(92vw, 360px);
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    .brew-toast-stack {
+      right: 24px;
+      bottom: 24px;
+    }
+  }
+
+  .brew-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border-radius: 9999px;
+    background: #241713;
+    color: #FFF9EF;
+    border: 1px solid rgba(245, 215, 168, 0.32);
+    box-shadow: 0 10px 26px rgba(24, 15, 11, 0.28);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    animation: brew-toast-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  }
+
+  .brew-toast--success .brew-toast-dot {
+    background: #4ADE80;
+  }
+
+  .brew-toast--info .brew-toast-dot {
+    background: #F5D7A8;
+  }
+
+  .brew-toast--error {
+    background: #7F1D1D;
+    border-color: #FCA5A5;
+  }
+
+  .brew-toast--error .brew-toast-dot {
+    background: #FCA5A5;
+  }
+
+  .brew-toast-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+
+  .brew-nav-cart-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 21px;
+    height: 21px;
+    padding-inline: 5px;
+    border-radius: 9999px;
+    background: #FFF8EB;
+    color: #39251F;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    animation: brew-pop-scale 240ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brew-ripple {
+    display: none;
+  }
+
+  .brew-shake,
+  .brew-qty-pop,
+  .brew-toast,
+  .brew-nav-cart-badge {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================================
+   Auth Showcase Layout (Login & Register Editorial Split Card)
+   ========================================================================== */
+@layer components {
+  .brew-auth-shell {
+    max-width: 960px;
+    margin-inline: auto;
+    padding-block: 24px 40px;
+  }
+
+  .brew-auth-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid #CFC4B6;
+    background: #FFFFFF;
+    box-shadow: 0 16px 40px rgba(36, 24, 18, 0.10);
+  }
+
+  @media (min-width: 820px) {
+    .brew-auth-split {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+  }
+
+  .brew-auth-showcase {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 24px;
+    background: #1C130E url('/images/hero.webp') 62% center / cover no-repeat;
+    color: #FFF9EF;
+  }
+
+  .brew-auth-showcase::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      155deg,
+      rgba(18, 11, 8, 0.94) 0%,
+      rgba(36, 22, 16, 0.86) 55%,
+      rgba(22, 14, 10, 0.80) 100%
+    );
+  }
+
+  @media (min-width: 820px) {
+    .brew-auth-showcase {
+      padding: 40px 36px;
+    }
+  }
+
+  .brew-auth-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #F4DFBE;
+  }
+
+  .brew-auth-eyebrow::before {
+    content: '';
+    width: 26px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .brew-auth-headline {
+    margin: 12px 0 10px;
+    font-family: var(--brew-font-display);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+
+  .brew-auth-headline em {
+    color: #F5D7A8;
+  }
+
+  .brew-auth-perks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: none;
+    gap: 12px;
+  }
+
+  @media (min-width: 820px) {
+    .brew-auth-perks {
+      display: grid;
+    }
+  }
+
+  .brew-auth-perk {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 13px;
+    border-radius: 14px;
+    background: rgba(255, 249, 239, 0.10);
+    border: 1px solid rgba(245, 215, 168, 0.22);
+    backdrop-filter: blur(6px);
+    font-size: 13.5px;
+    color: #F7F1E8;
+  }
+
+  .brew-auth-perk-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    background: rgba(245, 215, 168, 0.20);
+    color: #F5D7A8;
+    flex-shrink: 0;
+  }
+
+  .brew-auth-form-panel {
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #FFFFFF;
+  }
+
+  @media (min-width: 640px) {
+    .brew-auth-form-panel {
+      padding: 36px 38px;
+    }
+  }
+
+  .brew-input-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .brew-input-leading-icon {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    color: #7A6A5E;
+    pointer-events: none;
+  }
+
+  .brew-input--with-icon {
+    padding-left: 42px;
+  }
+
+  .brew-google-box {
+    border-radius: 16px;
+    border: 1px solid #E3D9CB;
+    background: #FAF7F0;
+    padding: 12px;
+  }
+
+  .brew-role-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 12px;
+    border: 1px solid #D5C9B8;
+    background: #FFFFFF;
+    padding: 10px 12px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .brew-role-card:hover {
+    border-color: #9A897C;
+    box-shadow: 0 3px 10px rgba(48, 35, 29, 0.06);
+  }
+}

@@ -1,0 +1,372 @@
+openapi: 3.0.3
+info:
+  title: BrewSpace Store
+  version: 0.1.0
+servers:
+  - url: http://127.0.0.1:8080/api/v1
+paths:
+  /products:
+    get:
+      operationId: listProducts
+      parameters:
+        - name: page
+          in: query
+          description: Zero based. page times size must fit a signed 32-bit integer.
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: size
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Products ordered by UUID, including unavailable items
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [content, page, size, totalElements]
+                properties:
+                  content:
+                    type: array
+                    items: { $ref: '#/components/schemas/Product' }
+                  page: { type: integer }
+                  size: { type: integer }
+                  totalElements: { type: integer, format: int64 }
+        '400': { $ref: '#/components/responses/Invalid' }
+  /products/{id}:
+    get:
+      operationId: getProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Single product
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { $ref: '#/components/responses/Invalid' }
+        '404':
+          description: PRODUCT_NOT_FOUND
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /users/me:
+    get:
+      summary: Authenticated account and roles
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        default: { $ref: '#/components/responses/StoreError' }
+    patch:
+      summary: Update own display name only
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Profile' }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        default: { $ref: '#/components/responses/StoreError' }
+  /orders:
+    get:
+      summary: CUSTOMER own orders
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Size' }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Orders' }
+        default: { $ref: '#/components/responses/StoreError' }
+    post:
+      summary: CUSTOMER checkout. Same key per customer replays the order. Changed request conflicts.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/Key' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Checkout' }
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        default: { $ref: '#/components/responses/StoreError' }
+  /orders/{id}:
+    get:
+      summary: CUSTOMER own order or BARISTA or ADMIN. Includes paymentStatus and history.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        default: { $ref: '#/components/responses/StoreError' }
+  /orders/{id}/cancel:
+    post:
+      summary: CUSTOMER own order or BARISTA or ADMIN. Releases stock before preparation and refunds paid orders.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        default: { $ref: '#/components/responses/StoreError' }
+  /orders/{id}/payments/mock:
+    post:
+      summary: CUSTOMER own unexpired pending order. Same key per order returns the original payment.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/Key' }
+        - { $ref: '#/components/parameters/Id' }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Payment' }
+        default: { $ref: '#/components/responses/StoreError' }
+  /staff/orders:
+    get:
+      summary: BARISTA or ADMIN active queue unless filtered
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/Size' }
+        - { $ref: '#/components/parameters/Status' }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Orders' }
+        default: { $ref: '#/components/responses/StoreError' }
+  /staff/orders/{id}/status:
+    patch:
+      summary: BARISTA or ADMIN sequential transitions. PREPARING consumes reserved stock.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/Id' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Advance' }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        default: { $ref: '#/components/responses/StoreError' }
+  /admin/ingredients:
+    get:
+      summary: ADMIN stock balances
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Ingredient' } }
+        default: { $ref: '#/components/responses/StoreError' }
+    post:
+      summary: ADMIN create ingredient
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Ingredient' }
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Ingredient' }
+        default: { $ref: '#/components/responses/StoreError' }
+  /admin/inventory/adjustments:
+    post:
+      summary: ADMIN receive or adjust unreserved stock
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Adjustment' }
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Ingredient' }
+        default: { $ref: '#/components/responses/StoreError' }
+  /admin/recipes/{target}/{id}:
+    put:
+      summary: ADMIN replace recipe for a variant or option. Ingredient IDs must be unique.
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/Target' }
+        - { $ref: '#/components/parameters/Id' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Recipe' }
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Recipe' }
+        default: { $ref: '#/components/responses/StoreError' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    Key: { name: Idempotency-Key, in: header, required: true, schema: { type: string, minLength: 1, maxLength: 128 } }
+    Page: { name: page, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+    Size: { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+    Target: { name: target, in: path, required: true, schema: { type: string, enum: [variants, options] } }
+    Status: { name: status, in: query, schema: { type: string, enum: [PENDING_PAYMENT, CONFIRMED, PREPARING, READY_FOR_PICKUP, COMPLETED, CANCELLED] } }
+  responses:
+    StoreError:
+      description: Invalid input (400), unauthenticated (401), forbidden (403), missing or unowned resource (404), or conflict (409)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Invalid:
+      description: INVALID_ARGUMENT
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Checkout:
+      type: object
+      required: [cartId, pickupType]
+      properties:
+        cartId: { type: string, format: uuid }
+        pickupType: { type: string, enum: [ASAP] }
+        note: { type: string, maxLength: 500, nullable: true }
+    Order:
+      type: object
+      required: [orderId, orderNumber, status, total, currency]
+      properties:
+        orderId: { type: string, format: uuid }
+        orderNumber: { type: string }
+        status: { type: string, enum: [PENDING_PAYMENT, CONFIRMED, PREPARING, READY_FOR_PICKUP, COMPLETED, CANCELLED] }
+        total: { type: number }
+        currency: { type: string, enum: [THB] }
+        paymentStatus: { type: string, enum: [UNPAID, PAID, REFUNDED] }
+        items: { type: array, items: { type: object } }
+        history: { type: array, items: { type: object } }
+    Orders:
+      type: object
+      required: [content, page, size, totalElements]
+      properties:
+        content: { type: array, items: { $ref: '#/components/schemas/Order' } }
+        page: { type: integer }
+        size: { type: integer }
+        totalElements: { type: integer, format: int64 }
+    Payment:
+      type: object
+      required: [paymentId, orderId, amount, status]
+      properties:
+        paymentId: { type: string, format: uuid }
+        orderId: { type: string, format: uuid }
+        amount: { type: number }
+        status: { type: string, enum: [PAID] }
+        paidAt: { type: string, format: date-time }
+    Advance:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [PREPARING, READY_FOR_PICKUP, COMPLETED] }
+    Ingredient:
+      type: object
+      required: [name, unit]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        unit: { type: string }
+        unitCost: { type: number }
+        lowStockThreshold: { type: number }
+        onHand: { type: number, readOnly: true }
+        reserved: { type: number, readOnly: true }
+        available: { type: number, readOnly: true }
+    Adjustment:
+      type: object
+      required: [ingredientId, kind, amount]
+      properties:
+        ingredientId: { type: string, format: uuid }
+        kind: { type: string, enum: [RECEIVE, ADJUST] }
+        amount: { type: number, multipleOf: 0.0001, description: Positive for RECEIVE and nonzero for ADJUST }
+        reason: { type: string, description: Required for ADJUST, maxLength: 500 }
+    Part:
+      type: object
+      required: [ingredientId, amount]
+      properties:
+        ingredientId: { type: string, format: uuid }
+        amount: { type: number, minimum: 0.0001, multipleOf: 0.0001 }
+    Recipe:
+      type: object
+      required: [items]
+      properties:
+        recipeId: { type: string, format: uuid, readOnly: true }
+        items: { type: array, minItems: 1, maxItems: 100, items: { $ref: '#/components/schemas/Part' } }
+    Profile:
+      type: object
+      required: [displayName]
+      properties:
+        displayName: { type: string }
+    User:
+      type: object
+      required: [id, email, displayName, roles]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string }
+        displayName: { type: string }
+        roles: { type: array, items: { type: string } }
+    Product:
+      type: object
+      required: [id, name, description, price, available]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        description: { type: string }
+        price: { type: number, description: THB, minimum: 0, multipleOf: 0.01 }
+        available: { type: boolean }
+    Error:
+      type: object
+      required: [code, message, fieldErrors, traceId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        fieldErrors:
+          type: object
+          additionalProperties: { type: string }
+        traceId: { type: string, format: uuid }
